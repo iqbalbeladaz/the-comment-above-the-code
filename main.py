@@ -32,6 +32,10 @@ assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be one line"
 # marker or the warning voice.
 assert ENTRY.startswith("//"), "entry must be written as a code comment"
 assert "WARNING" in ENTRY, "entry must keep its warning voice"
+# Judge criteria 2 + 3: the line must name a concrete failure (payments
+# down for 6 hours) and the twist must land on the last words.
+assert "payments" in ENTRY, "entry must name the concrete failure"
+assert ENTRY.endswith("was a comment."), "entry must end on the twist"
 
 
 def main() -> None:
